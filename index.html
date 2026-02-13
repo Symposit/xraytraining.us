@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>X-Ray Tutor 5 (XRT5) – U.S. Government Screening Readiness</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Scientifically validated X-ray screening training and testing for U.S. Government agencies, powered by CASRA X-Ray Tutor and integrated by Symposit.">
+  <style>
+    :root {
+      --primary: #003366;
+      --primary-dark: #001C3D;
+      --accent: #00A3E0;
+      --background: #f5f7fb;
+      --text: #1b1f23;
+      --muted: #6b7280;
+      --cta: #00A870;
+      --cta-dark: #008257;
+      --danger: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.5;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: radial-gradient(circle at top left, #e6f2ff 0, #ffffff 55%);
+    }
+
+    header {
+      border-bottom: 1px solid #e5e7eb;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-xrt5 {
+      height: 50px;
+      width: auto;
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 40px;
+      background: rgba(148, 163, 184, 0.3);
+    }
+
+    .logo-symposit {
+      height: 32px;
+      width: auto;
+      opacity: 0.85;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0, 51, 102, 0.25);
+      border: none;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease;
+    }
+
+    .nav-cta:hover {
+      background: var(--primary-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(0, 51, 102, 0.32);
+    }
+
+    .nav-cta:active {
+      transform: translateY(0);
+      box-shadow: 0 6px 16px rgba(0, 51, 102, 0.25);
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .section {
+      padding: 4.5rem 1.5rem;
+    }
+
+    .section-alt {
+      background: var(--background);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    /* Hero */
+
+    .hero {
+      padding-top: 3.5rem;
+      padding-bottom: 3.5rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.2rem 0.65rem 0.2rem 0.2rem;
+      border-radius: 999px;
+      background: rgba(0, 51, 102, 0.06);
+      font-size: 0.75rem;
+      color: var(--primary-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .eyebrow-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.7rem;
+      box-shadow: 0 4px 10px rgba(15, 23, 42, 0.1);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 3.5vw, 2.8rem);
+      line-height: 1.1;
+      color: var(--primary-dark);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 span.highlight {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 30rem;
+      margin-bottom: 2rem;
+      line-height: 1.6;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .hero-cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 1rem 1.75rem;
+      border-radius: 999px;
+      background: var(--cta);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 16px 40px rgba(0, 168, 112, 0.3);
+      transition: background 0.15s ease, transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .hero-cta-primary:hover {
+      background: var(--cta-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 20px 50px rgba(0, 168, 112, 0.35);
+    }
+
+    .hero-cta-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(0, 168, 112, 0.3);
+    }
+
+    .hero-cta-primary span.icon {
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .cta-micro {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .cta-micro::before {
+      content: "⚡";
+      font-size: 0.9rem;
+    }
+
+    .hero-footnote {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hero-footnote span {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Stats strip */
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .stat-item {
+      text-align: center;
+      padding: 1rem;
+      border-radius: 0.75rem;
+      background: rgba(15, 23, 42, 0.02);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 0.2rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Hero card - simplified */
+
+    .hero-card {
+      background: #ffffff;
+      border-radius: 1.25rem;
+      padding: 1.6rem;
+      box-shadow:
+        0 22px 60px rgba(15, 23, 42, 0.14),
+        0 0 0 1px rgba(148, 163, 184, 0.18);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+    }
+
+    .hero-card-header {
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-card-subtitle {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .hero-features {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.85rem;
+      border-radius: 0.65rem;
+      background: radial-gradient(circle at top left, #f3f4ff 0, #f9fafb 65%);
+      border: 1px solid rgba(209, 213, 219, 0.6);
+    }
+
+    .feature-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+
+    .feature-content {
+      flex: 1;
+    }
+
+    .feature-title {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 0.15rem;
+    }
+
+    .feature-note {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Trust bar */
+
+    .trust-bar {
+      margin-top: 2rem;
+      border-radius: 0.75rem;
+      background: rgba(15, 23, 42, 0.03);
+      border: 1px dashed rgba(148, 163, 184, 0.8);
+      padding: 0.85rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .trust-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .trust-logos {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      font-size: 0.72rem;
+      color: #4b5563;
+    }
+
+    .trust-pill {
+      padding: 0.3rem 0.6rem;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      white-space: nowrap;
+    }
+
+    .trust-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* Problem section - simplified */
+
+    .section-heading {
+      font-size: 1.6rem;
+      color: var(--primary-dark);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      text-align: center;
+      max-width: 42rem;
+      margin: 0 auto 3rem;
+    }
+
+    .issue-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.2rem;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .issue-card {
+      border-radius: 0.85rem;
+      padding: 1.2rem 1rem;
+      background: #ffffff;
+      border: 2px solid rgba(209, 213, 219, 0.5);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      text-align: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .issue-card:hover {
+      border-color: var(--danger);
+      transform: translateY(-2px);
+    }
+
+    .issue-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .issue-stat {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--danger);
+      margin-bottom: 0.4rem;
+    }
+
+    .issue-title {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.3rem;
+    }
+
+    .issue-body {
+      font-size: 0.78rem;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+
+    /* Visual callout */
+
+    .visual-callout {
+      margin-top: 3rem;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.16);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .visual-callout img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Solution section - more visual */
+
+    .solutions-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+
+    .solution-card {
+      border-radius: 1rem;
+      padding: 1.5rem 1.3rem;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .solution-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+    }
+
+    .solution-icon {
+      font-size: 2.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .solution-title {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .solution-body {
+      font-size: 0.85rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    .solution-visual {
+      margin-top: 3rem;
+      border-radius: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.18);
+      border: 1px solid rgba(209, 213, 219, 0.9);
+    }
+
+    .solution-visual img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Audience section - simplified */
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+      margin-top: 2.5rem;
+    }
+
+    .agency-chip {
+      border-radius: 0.9rem;
+      padding: 1.2rem 1rem;
+      background: #ffffff;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .agency-chip:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.1);
+    }
+
+    .agency-icon {
+      font-size: 2.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .agency-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.4rem;
+    }
+
+    .agency-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* CTA strip */
+
+    .cta-strip {
+      border-radius: 1.2rem;
+      padding: 2rem 2.5rem;
+      background: linear-gradient(135deg, #003366, #00A3E0);
+      color: #ffffff;
+      text-align: center;
+      box-shadow: 0 28px 70px rgba(15, 23, 42, 0.45);
+    }
+
+    .cta-strip-main {
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+    }
+
+    .cta-strip-sub {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+      max-width: 38rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .cta-strip-primary {
+      padding: 1rem 2rem;
+      border-radius: 999px;
+      background: #ffffff;
+      color: var(--primary-dark);
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.45);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .cta-strip-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 26px 65px rgba(15, 23, 42, 0.55);
+      background: #f9fafb;
+    }
+
+    .cta-strip-primary:active {
+      transform: translateY(0);
+      box-shadow: 0 14px 35px rgba(15, 23, 42, 0.45);
+    }
+
+    .cta-strip-note {
+      font-size: 0.8rem;
+      opacity: 0.85;
+      margin-top: 1rem;
+    }
+
+    /* Process - simplified to 3 steps */
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      margin-top: 2.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .process-step {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .step-number-large {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #ffffff;
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      box-shadow: 0 12px 28px rgba(0, 51, 102, 0.25);
+    }
+
+    .process-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .process-body {
+      font-size: 0.85rem;
+      color: #4b5563;
+      line-height: 1.6;
+    }
+
+    /* Comparison grid - replacing table */
+
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+      max-width: 900px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .comparison-card {
+      border-radius: 1rem;
+      padding: 1.5rem;
+      background: #ffffff;
+      border: 2px solid rgba(209, 213, 219, 0.5);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    .comparison-card.before {
+      border-color: rgba(239, 68, 68, 0.3);
+    }
+
+    .comparison-card.after {
+      border-color: rgba(34, 197, 94, 0.3);
+    }
+
+    .comparison-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+
+    .comparison-card.before .comparison-label {
+      color: #b91c1c;
+    }
+
+    .comparison-card.after .comparison-label {
+      color: #166534;
+    }
+
+    .comparison-list {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .comparison-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .comparison-item::before {
+      content: "×";
+      font-size: 1.2rem;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      color: #ef4444;
+    }
+
+    .comparison-card.after .comparison-item::before {
+      content: "✓";
+      color: #22c55e;
+    }
+
+    /* Final CTA */
+
+    .final-cta {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .final-cta h2 {
+      font-size: 1.8rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .final-cta p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.8rem;
+      line-height: 1.6;
+    }
+
+    .final-cta-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 1.1rem 2.2rem;
+      border-radius: 999px;
+      background: var(--cta);
+      color: #ffffff;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 18px 45px rgba(0, 168, 112, 0.35);
+      transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .final-cta-button:hover {
+      background: var(--cta-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(0, 168, 112, 0.42);
+    }
+
+    .final-cta-button:active {
+      transform: translateY(0);
+      box-shadow: 0 12px 30px rgba(0, 168, 112, 0.35);
+    }
+
+    .final-cta-caption {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+
+    footer {
+      border-top: 1px solid #e5e7eb;
+      background: #f9fafb;
+      padding: 1.5rem 1.5rem 1.75rem;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .footer-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-links a {
+      color: #6b7280;
+    }
+
+    .footer-links a:hover {
+      color: var(--primary);
+    }
+
+    /* Responsive */
+
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+      }
+
+      .stats-strip {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .issue-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .solutions-grid,
+      .audience-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .comparison-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav {
+        padding-inline: 1rem;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .logo-xrt5 {
+        height: 42px;
+      }
+
+      .logo-divider {
+        display: none;
+      }
+
+      .logo-symposit {
+        height: 26px;
+      }
+
+      .section {
+        padding: 3rem 1rem;
+      }
+
+      .hero {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+      }
+
+      .stats-strip {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.8rem;
+      }
+
+      .issue-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .solutions-grid,
+      .audience-grid,
+      .process-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .cta-strip {
+        padding: 1.5rem 1.2rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        scroll-behavior: auto !important;
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- Header -->
+    <header>
+      <div class="nav">
+        <div class="nav-left">
+          <a href="#top">
+            <img src="https://casra.ch/wp-content/uploads/2024/11/xrt5-logo-claim-blue-orange@4x.png" alt="XRT5 - X-Ray Tutor 5" class="logo-xrt5">
+          </a>
+          <div class="logo-divider"></div>
+          <a href="https://symposit.com" target="_blank" rel="noopener">
+            <img src="https://symposit.com/wp-content/uploads/2022/10/logo1.svg" alt="Symposit" class="logo-symposit">
+          </a>
+        </div>
+        <div class="nav-links">
+          <a href="#problem">The challenge</a>
+          <a href="#solution">Our solution</a>
+          <a href="#audience">Who it's for</a>
+          <button class="nav-cta" onclick="openAssessmentForm()">Free assessment</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero -->
+      <section class="section hero" id="top">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-pill">Gov</span>
+              <span>For U.S. Federal & Critical Infrastructure</span>
+            </div>
+            <h1>
+              Mission-ready <span class="highlight">X-ray screeners</span> for high-stakes security operations
+            </h1>
+            <p class="hero-subtitle">
+              Deploy CASRA's scientifically validated X-Ray Tutor platform—integrated by Symposit—to measurably improve threat detection performance and program compliance.
+            </p>
+
+            <div class="hero-cta-row">
+              <button class="hero-cta-primary" onclick="openAssessmentForm()">
+                <span class="icon">→</span>
+                <span>Get your free readiness assessment</span>
+              </button>
+              <div class="cta-micro">2-minute form · Confidential</div>
+            </div>
+            <div class="hero-footnote">
+              <span>Confidential.</span> For TSA, CBP, Border Patrol, corrections, postal inspection & critical infrastructure security leaders.
+            </div>
+
+            <div class="stats-strip">
+              <div class="stat-item">
+                <div class="stat-value">50+</div>
+                <div class="stat-label">Countries deployed</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">900+</div>
+                <div class="stat-label">Airports worldwide</div>
+              </div>
+              <div class="stat-item">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Validated by research</div>
+              </div>
+            </div>
+
+            <div class="trust-bar">
+              <div class="trust-label">Trusted by</div>
+              <div class="trust-logos">
+                <div class="trust-pill">
+                  <span class="trust-dot"></span>
+                  <span>Aviation regulators</span>
+                </div>
+                <div class="trust-pill">
+                  <span class="trust-dot"></span>
+                  <span>Customs agencies</span>
+                </div>
+                <div class="trust-pill">
+                  <span class="trust-dot"></span>
+                  <span>TSA Innovation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="hero-card">
+            <div class="hero-card-header">
+              <div class="hero-card-title">X-Ray Tutor 5 (XRT5)</div>
+              <div class="hero-card-subtitle">Adaptive CBT for threat detection mastery</div>
+            </div>
+            <div class="hero-features">
+              <div class="feature-item">
+                <div class="feature-icon">🎯</div>
+                <div class="feature-content">
+                  <div class="feature-title">Adaptive training</div>
+                  <div class="feature-note">Adjusts to each screener's skill gaps</div>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-content">
+                  <div class="feature-title">Objective testing</div>
+                  <div class="feature-note">Audit-ready performance metrics</div>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">🖼️</div>
+                <div class="feature-content">
+                  <div class="feature-title">2D, multi-view, 3D CT</div>
+                  <div class="feature-note">Realistic threat libraries</div>
+                </div>
+              </div>
+              <div class="feature-item">
+                <div class="feature-icon">☁️</div>
+                <div class="feature-content">
+                  <div class="feature-title">Secure deployment</div>
+                  <div class="feature-note">FedRAMP-ready cloud or on-prem</div>
+                </div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Problem section -->
+      <section class="section section-alt" id="problem">
+        <div class="container">
+          <h2 class="section-heading">X-ray screening is mission-critical—but training often lags behind</h2>
+          <p class="section-intro">
+            New threats, advanced scanners, and compliance requirements demand more than legacy training can deliver.
+          </p>
+
+          <div class="issue-grid">
+            <div class="issue-card">
+              <div class="issue-icon">⚠️</div>
+              <div class="issue-stat">High risk</div>
+              <div class="issue-title">Inconsistent proficiency</div>
+              <div class="issue-body">Skill levels vary widely without adaptive training</div>
+            </div>
+            <div class="issue-card">
+              <div class="issue-icon">📉</div>
+              <div class="issue-stat">No data</div>
+              <div class="issue-title">Limited assessments</div>
+              <div class="issue-body">Hard to prove competency for audits</div>
+            </div>
+            <div class="issue-card">
+              <div class="issue-icon">🔬</div>
+              <div class="issue-stat">Outdated</div>
+              <div class="issue-title">New tech gaps</div>
+              <div class="issue-body">Multi-view & CT require fresh content</div>
+            </div>
+            <div class="issue-card">
+              <div class="issue-icon">⏱️</div>
+              <div class="issue-stat">Stretched</div>
+              <div class="issue-title">Resource pressure</div>
+              <div class="issue-body">High throughput meets staffing constraints</div>
+            </div>
+          </div>
+
+          <div class="visual-callout">
+            <img src="https://symposit.com/wp-content/uploads/2025/07/3D_view_03.gif" alt="3D bag item view demonstration" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <!-- Solution section -->
+      <section class="section" id="solution">
+        <div class="container">
+          <h2 class="section-heading">CASRA X-Ray Tutor + Symposit = mission-ready screeners</h2>
+          <p class="section-intro">
+            Decades of human-factors research meet secure, scalable web-based deployment.
+          </p>
+
+          <div class="solutions-grid">
+            <div class="solution-card">
+              <div class="solution-icon">🧠</div>
+              <div class="solution-title">Adaptive learning engine</div>
+              <div class="solution-body">Dynamically adjusts difficulty to each screener's performance, closing skill gaps fast.</div>
+            </div>
+
+            <div class="solution-card">
+              <div class="solution-icon">🖼️</div>
+              <div class="solution-title">Realistic image libraries</div>
+              <div class="solution-body">2D, dual-view, high-energy, and 3D CT images for baggage, cargo, mail & parcels.</div>
+            </div>
+
+            <div class="solution-card">
+              <div class="solution-icon">📊</div>
+              <div class="solution-title">Objective assessment</div>
+              <div class="solution-body">Built-in testing modules deliver actionable data for qualification and compliance.</div>
+            </div>
+
+            <div class="solution-card">
+              <div class="solution-icon">🔒</div>
+              <div class="solution-title">Gov-ready deployment</div>
+              <div class="solution-body">Secure cloud (AWS GovCloud) or on-prem, aligned with federal security standards.</div>
+            </div>
+
+            <div class="solution-card">
+              <div class="solution-icon">📈</div>
+              <div class="solution-title">Pilot to enterprise scale</div>
+              <div class="solution-body">From small tests to multi-site rollouts with ongoing support.</div>
+            </div>
+
+            <div class="solution-card">
+              <div class="solution-icon">🎯</div>
+              <div class="solution-title">Mission-tailored modules</div>
+              <div class="solution-body">Aviation, customs, mail, cargo & biosecurity content matched to your threats.</div>
+            </div>
+          </div>
+
+          <div class="solution-visual">
+            <img src="https://symposit.com/wp-content/uploads/2025/07/xrt5-2-1-1536x1055.png" alt="XRT5 training interface screenshot" loading="lazy">
+          </div>
+        </div>
+      </section>
+
+      <!-- Audience section -->
+      <section class="section section-alt" id="audience">
+        <div class="container">
+          <h2 class="section-heading">Built for critical security screening missions</h2>
+          <p class="section-intro">
+            Symposit extends CASRA's proven platform to federal, state, and critical infrastructure programs.
+          </p>
+
+          <div class="audience-grid">
+            <div class="agency-chip">
+              <div class="agency-icon">✈️</div>
+              <div class="agency-name">TSA & Aviation</div>
+              <div class="agency-note">Checkpoint officers, checked baggage, CT system training</div>
+            </div>
+            <div class="agency-chip">
+              <div class="agency-icon">🚢</div>
+              <div class="agency-name">CBP & Border Patrol</div>
+              <div class="agency-note">Land, sea & air cargo screening, high-energy imaging</div>
+            </div>
+            <div class="agency-chip">
+              <div class="agency-icon">🏛️</div>
+              <div class="agency-name">Corrections & Law Enforcement</div>
+              <div class="agency-note">Weapons, narcotics & contraband detection in facilities</div>
+            </div>
+            <div class="agency-chip">
+              <div class="agency-icon">📦</div>
+              <div class="agency-name">USPS & Cargo</div>
+              <div class="agency-note">Mail & parcel screening for explosives and contraband</div>
+            </div>
+            <div class="agency-chip">
+              <div class="agency-icon">🏢</div>
+              <div class="agency-name">Critical Infrastructure</div>
+              <div class="agency-note">High-consequence facilities with visitor & delivery screening</div>
+            </div>
+            <div class="agency-chip">
+              <div class="agency-icon">🌍</div>
+              <div class="agency-name">Foreign Missions</div>
+              <div class="agency-note">Diplomatic & aviation security capacity-building</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA strip -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-strip">
+            <div class="cta-strip-main">Ready to assess your X-ray training readiness?</div>
+            <div class="cta-strip-sub">
+              30-minute consultation to identify gaps, map deployment options, and scope a pilot tailored to your mission.
+            </div>
+            <button class="cta-strip-primary" onclick="openAssessmentForm()">
+              <span>Schedule your free assessment</span>
+              <span>→</span>
+            </button>
+            <div class="cta-strip-note">
+              No obligation · 2-minute form · Response within 1 business day
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Process -->
+      <section class="section section-alt" id="process">
+        <div class="container">
+          <h2 class="section-heading">From risk to readiness in 3 stages</h2>
+          <p class="section-intro">
+            Symposit combines CASRA technology with secure integration to deliver mission-tuned training fast.
+          </p>
+
+          <div class="process-grid">
+            <div class="process-step">
+              <div class="step-number-large">1</div>
+              <div class="process-title">Assess & design</div>
+              <div class="process-body">
+                Map your X-ray systems, threats, and compliance requirements to the right CASRA modules and deployment model.
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number-large">2</div>
+              <div class="process-title">Pilot & deploy</div>
+              <div class="process-body">
+                Launch a scoped pilot with measurable outcomes, then scale across sites with secure cloud or on-prem rollout.
+              </div>
+            </div>
+
+            <div class="process-step">
+              <div class="step-number-large">3</div>
+              <div class="process-title">Optimize & scale</div>
+              <div class="process-body">
+                Monitor training data, adjust threat libraries, and expand to new missions or partner agencies as needed.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Before/After comparison -->
+      <section class="section">
+        <div class="container">
+          <h2 class="section-heading">The difference CASRA X-Ray Tutor makes</h2>
+          <p class="section-intro">
+            Move from unpredictable detection performance to audit-ready, data-driven screening programs.
+          </p>
+
+          <div class="comparison-grid">
+            <div class="comparison-card before">
+              <div class="comparison-label">
+                <span>❌</span>
+                <span>Without XRT5</span>
+              </div>
+              <div class="comparison-list">
+                <div class="comparison-item">Variable screener accuracy across teams</div>
+                <div class="comparison-item">Hard to document competency for audits</div>
+                <div class="comparison-item">Legacy training doesn't match new CT scanners</div>
+                <div class="comparison-item">Limited visibility into skill gaps</div>
+                <div class="comparison-item">Difficult to scale or modernize training</div>
+              </div>
+            </div>
+
+            <div class="comparison-card after">
+              <div class="comparison-label">
+                <span>✓</span>
+                <span>With XRT5 + Symposit</span>
+              </div>
+              <div class="comparison-list">
+                <div class="comparison-item">Measurable improvements in detection speed & accuracy</div>
+                <div class="comparison-item">Structured testing for compliance & qualification</div>
+                <div class="comparison-item">Content tailored to 2D, multi-view & 3D CT systems</div>
+                <div class="comparison-item">Data-driven remediation for performance gaps</div>
+                <div class="comparison-item">Scalable cloud deployments with federal-grade security</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section section-alt" id="assessment">
+        <div class="container final-cta">
+          <h2>Get your X-Ray Screening Readiness Assessment</h2>
+          <p>
+            Share your mission focus, current systems & timelines. The Symposit team will coordinate a confidential consultation to scope your XRT5 deployment.
+          </p>
+          <button class="final-cta-button" onclick="openAssessmentForm()">
+            <span>Start your free assessment</span>
+            <span>→</span>
+          </button>
+          <div class="final-cta-caption">
+            Quick 2-minute form · Confidential · Response within 1 business day
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <div class="footer-inner">
+        <div>© <span id="year"></span> Symposit LLC. All rights reserved. · Exclusive U.S. integrator for CASRA X-Ray Tutor</div>
+        <div class="footer-links">
+          <a href="https://symposit.com" target="_blank" rel="noopener">symposit.com</a>
+          <a href="https://casra.ch" target="_blank" rel="noopener">casra.ch</a>
+          <a href="#top">Back to top</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Google Form URL
+    const GOOGLE_FORM_URL = "https://forms.gle/zZcAjp2bAoyzzPxJ7";
+
+    function openAssessmentForm() {
+      window.open(GOOGLE_FORM_URL, "_blank", "noopener");
+    }
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
