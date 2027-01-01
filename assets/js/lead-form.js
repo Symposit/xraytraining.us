@@ -347,9 +347,21 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
+  function scrollToCurrentHash() {
+    if (!window.location.hash) {
+      return;
+    }
+    var target = document.querySelector(window.location.hash);
+    if (target && typeof target.scrollIntoView === "function") {
+      target.scrollIntoView();
+    }
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initForm);
   } else {
     initForm();
   }
+
+  window.addEventListener("load", scrollToCurrentHash);
 })();

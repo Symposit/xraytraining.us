@@ -956,12 +956,31 @@
       text-decoration: underline;
     }
 
+    .lead-turnstile {
+      width: 100%;
+      min-height: 65px;
+      overflow: visible;
+    }
+
+    .lead-turnstile .cf-turnstile,
+    .lead-turnstile iframe {
+      max-width: 100%;
+    }
+
     .lead-form-privacy,
     .lead-form-fallback,
     .lead-form-test-banner {
       font-size: 0.8rem;
       color: #486581;
       line-height: 1.5;
+    }
+
+    .lead-form-privacy {
+      margin-top: 1rem;
+    }
+
+    .lead-form-fallback {
+      margin-top: 0.55rem;
     }
 
     .lead-form-test-banner {
@@ -1265,7 +1284,7 @@
           </div>
 
           <div class="visual-callout">
-            <img src="assets/images/3D_view_03.gif" alt="3D bag item view demonstration" loading="lazy">
+            <img src="assets/images/3D_view_03.gif" alt="3D bag item view demonstration" width="540" height="405" loading="lazy">
           </div>
         </div>
       </section>
@@ -1317,7 +1336,7 @@
           </div>
 
           <div class="solution-visual">
-            <img src="assets/images/xrt5-2-1-1536x1055.png" alt="XRT5 training interface screenshot" loading="lazy">
+            <img src="assets/images/xrt5-2-1-1536x1055.png" alt="XRT5 training interface screenshot" width="1536" height="1055" loading="lazy">
           </div>
         </div>
       </section>
@@ -1523,7 +1542,9 @@
                 <div class="lead-field-error" id="lead-error-message" hidden></div>
               </div>
 
-              <div class="cf-turnstile" data-sitekey="0x4AAAAAAHMYT8a-h4-RFMcm" data-theme="light"></div>
+              <div class="lead-turnstile">
+                <div class="cf-turnstile" data-sitekey="0x4AAAAAAHMYT8a-h4-RFMcm" data-theme="light" data-size="flexible"></div>
+              </div>
 
               <button class="lead-form-submit" id="lead-form-submit" type="submit">Send inquiry</button>
             </form>
