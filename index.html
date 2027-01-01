@@ -31,6 +31,10 @@
       line-height: 1.5;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     a {
       color: inherit;
       text-decoration: none;
@@ -104,6 +108,11 @@
 
     .nav-links a:hover {
       color: var(--primary);
+    }
+
+    .nav-links a.nav-cta,
+    .nav-links a.nav-cta:hover {
+      color: #ffffff;
     }
 
     .nav-cta {
@@ -772,7 +781,11 @@
       color: #22c55e;
     }
 
-    /* Final CTA */
+    /* Final CTA / lead form */
+
+    #assessment {
+      scroll-margin-top: 5.5rem;
+    }
 
     .final-cta {
       text-align: center;
@@ -793,16 +806,99 @@
       line-height: 1.6;
     }
 
-    .final-cta-button {
+    .lead-form-card {
+      text-align: left;
+      background: #ffffff;
+      border: 1px solid #D9E2EC;
+      border-radius: 1.1rem;
+      padding: 1.5rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+
+    .lead-form {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .lead-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .lead-field {
+      display: grid;
+      gap: 0.35rem;
+    }
+
+    .lead-field label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #102A43;
+    }
+
+    .lead-required {
+      color: #B21920;
+    }
+
+    .lead-field input,
+    .lead-field select,
+    .lead-field textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: #F3F6FA;
+      border: 1px solid #D9E2EC;
+      border-radius: 0.65rem;
+      padding: 0.7rem 0.8rem;
+    }
+
+    .lead-field textarea {
+      min-height: 8.5rem;
+      resize: vertical;
+    }
+
+    .lead-field input:focus,
+    .lead-field select:focus,
+    .lead-field textarea:focus {
+      outline: 2px solid #00A3E0;
+      outline-offset: 1px;
+      border-color: #00A3E0;
+      background: #ffffff;
+    }
+
+    .lead-field input[aria-invalid="true"],
+    .lead-field select[aria-invalid="true"],
+    .lead-field textarea[aria-invalid="true"] {
+      border-color: #B21920;
+      background: #fff7f7;
+    }
+
+    .lead-field-error {
+      font-size: 0.8rem;
+      color: #B21920;
+    }
+
+    .lead-hp {
+      position: absolute;
+      left: -10000px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .lead-form-submit {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      padding: 1.1rem 2.2rem;
+      width: 100%;
+      padding: 0.95rem 1.4rem;
       border-radius: 999px;
       background: var(--cta);
       color: #ffffff;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 700;
       border: none;
       cursor: pointer;
@@ -810,15 +906,70 @@
       transition: background 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .final-cta-button:hover {
+    .lead-form-submit:hover:not(:disabled) {
       background: var(--cta-dark);
-      transform: translateY(-3px);
+      transform: translateY(-2px);
       box-shadow: 0 24px 60px rgba(0, 168, 112, 0.42);
     }
 
-    .final-cta-button:active {
-      transform: translateY(0);
-      box-shadow: 0 12px 30px rgba(0, 168, 112, 0.35);
+    .lead-form-submit:disabled {
+      opacity: 0.7;
+      cursor: wait;
+      transform: none;
+    }
+
+    .lead-form-status {
+      border-radius: 0.75rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .lead-form-status:empty {
+      display: none;
+    }
+
+    .lead-form-status-success,
+    .lead-form-status-error {
+      padding: 0.85rem 1rem;
+    }
+
+    .lead-form-status:focus {
+      outline: 2px solid #00A3E0;
+      outline-offset: 2px;
+    }
+
+    .lead-form-status-success {
+      background: #ecfdf3;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+    }
+
+    .lead-form-status-error {
+      background: #fff7f7;
+      color: #B21920;
+      border: 1px solid #fecaca;
+    }
+
+    .lead-form-status a,
+    .lead-form-fallback a {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .lead-form-privacy,
+    .lead-form-fallback,
+    .lead-form-test-banner {
+      font-size: 0.8rem;
+      color: #486581;
+      line-height: 1.5;
+    }
+
+    .lead-form-test-banner {
+      background: #F3F6FA;
+      border: 1px dashed #D9E2EC;
+      border-radius: 0.65rem;
+      padding: 0.65rem 0.8rem;
+      color: #102A43;
     }
 
     .final-cta-caption {
@@ -935,6 +1086,14 @@
       .cta-strip {
         padding: 1.5rem 1.2rem;
       }
+
+      .lead-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .lead-form-card {
+        padding: 1.15rem;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -965,7 +1124,7 @@
           <a href="#problem">The challenge</a>
           <a href="#solution">Our solution</a>
           <a href="#audience">Who it's for</a>
-          <button class="nav-cta" onclick="openAssessmentForm()">Free assessment</button>
+          <a class="nav-cta" href="#assessment">Free assessment</a>
         </div>
       </div>
     </header>
@@ -987,10 +1146,10 @@
             </p>
 
             <div class="hero-cta-row">
-              <button class="hero-cta-primary" onclick="openAssessmentForm()">
+              <a class="hero-cta-primary" href="#assessment">
                 <span class="icon">→</span>
                 <span>Get your free readiness assessment</span>
-              </button>
+              </a>
               <div class="cta-micro">2-minute form · Confidential</div>
             </div>
             <div class="hero-footnote">
@@ -1214,10 +1373,10 @@
             <div class="cta-strip-sub">
               30-minute consultation to identify gaps, map deployment options, and scope a pilot tailored to your mission.
             </div>
-            <button class="cta-strip-primary" onclick="openAssessmentForm()">
+            <a class="cta-strip-primary" href="#assessment">
               <span>Schedule your free assessment</span>
               <span>→</span>
-            </button>
+            </a>
             <div class="cta-strip-note">
               No obligation · 2-minute form · Response within 1 business day
             </div>
@@ -1301,19 +1460,82 @@
         </div>
       </section>
 
-      <!-- Final CTA -->
+      <!-- Final CTA / contact form -->
       <section class="section section-alt" id="assessment">
         <div class="container final-cta">
           <h2>Get your X-Ray Screening Readiness Assessment</h2>
           <p>
             Share your mission focus, current systems & timelines. The Symposit team will coordinate a confidential consultation to scope your XRT5 deployment.
           </p>
-          <button class="final-cta-button" onclick="openAssessmentForm()">
-            <span>Start your free assessment</span>
-            <span>→</span>
-          </button>
+          <div class="lead-form-card">
+            <p class="lead-form-test-banner" id="lead-form-test-banner" hidden>
+              Test mode is on. This submission will be marked as a test.
+            </p>
+            <div id="lead-form-status" class="lead-form-status" role="status" aria-live="polite" tabindex="-1"></div>
+            <form class="lead-form" id="lead-form" action="https://forms.symposit.com/lead" method="post" novalidate>
+              <div class="lead-hp" aria-hidden="true">
+                <label for="website">Website</label>
+                <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <div class="lead-form-grid">
+                <div class="lead-field">
+                  <label for="name">Name <span class="lead-required" aria-hidden="true">*</span></label>
+                  <input type="text" id="name" name="name" maxlength="120" autocomplete="name" required aria-describedby="lead-error-name">
+                  <div class="lead-field-error" id="lead-error-name" hidden></div>
+                </div>
+                <div class="lead-field">
+                  <label for="email">Email <span class="lead-required" aria-hidden="true">*</span></label>
+                  <input type="email" id="email" name="email" maxlength="254" autocomplete="email" required aria-describedby="lead-error-email">
+                  <div class="lead-field-error" id="lead-error-email" hidden></div>
+                </div>
+              </div>
+
+              <div class="lead-form-grid">
+                <div class="lead-field">
+                  <label for="organization">Organization</label>
+                  <input type="text" id="organization" name="organization" maxlength="200" autocomplete="organization" aria-describedby="lead-error-organization">
+                  <div class="lead-field-error" id="lead-error-organization" hidden></div>
+                </div>
+                <div class="lead-field">
+                  <label for="phone">Phone</label>
+                  <input type="tel" id="phone" name="phone" maxlength="40" autocomplete="tel" aria-describedby="lead-error-phone">
+                  <div class="lead-field-error" id="lead-error-phone" hidden></div>
+                </div>
+              </div>
+
+              <div class="lead-field">
+                <label for="interest">Interest</label>
+                <select id="interest" name="interest" autocomplete="off" aria-describedby="lead-error-interest">
+                  <option value="">Select an option</option>
+                  <option value="Free readiness assessment">Free readiness assessment</option>
+                  <option value="Training">Training</option>
+                  <option value="Equipment / XRT5 demo">Equipment / XRT5 demo</option>
+                  <option value="Pricing / Quote">Pricing / Quote</option>
+                  <option value="Other">Other</option>
+                </select>
+                <div class="lead-field-error" id="lead-error-interest" hidden></div>
+              </div>
+
+              <div class="lead-field">
+                <label for="message">Message <span class="lead-required" aria-hidden="true">*</span></label>
+                <textarea id="message" name="message" maxlength="5000" required aria-describedby="lead-error-message" placeholder="Mission focus, current systems, and timelines"></textarea>
+                <div class="lead-field-error" id="lead-error-message" hidden></div>
+              </div>
+
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAHMYT8a-h4-RFMcm" data-theme="light"></div>
+
+              <button class="lead-form-submit" id="lead-form-submit" type="submit">Send inquiry</button>
+            </form>
+            <p class="lead-form-privacy">
+              We use your information only to respond to your inquiry. Cloudflare Turnstile protects this form against spam. Please do not include CUI or other sensitive operational details.
+            </p>
+            <p class="lead-form-fallback">
+              Having trouble? Use our <a href="https://forms.gle/zZcAjp2bAoyzzPxJ7" target="_blank" rel="noopener">backup form</a>.
+            </p>
+          </div>
           <div class="final-cta-caption">
-            Quick 2-minute form · Confidential · Response within 1 business day
+            Confidential · Response within 1 business day
           </div>
         </div>
       </section>
@@ -1332,15 +1554,7 @@
     </footer>
   </div>
 
-  <script>
-    // Google Form URL
-    const GOOGLE_FORM_URL = "https://forms.gle/zZcAjp2bAoyzzPxJ7";
-
-    function openAssessmentForm() {
-      window.open(GOOGLE_FORM_URL, "_blank", "noopener");
-    }
-
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  <script src="assets/js/lead-form.js" defer></script>
 </body>
 </html>
